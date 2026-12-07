@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>KindVoice — Your daily companion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="KindVoice home">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span>KindVoice</span>
+    </a>
+    <div class="topbar-right">
+      <span id="today" class="today"></span>
+      <button id="speak-toggle" class="quiet-button" type="button" aria-pressed="true">🔊 Voice on</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow">YOUR FRIENDLY DAILY COMPANION</p>
+        <h1 id="welcome-title">Hello, how can I help?</h1>
+        <p class="welcome-copy">You can speak to me or choose something below.</p>
+      </div>
+      <div class="clock-card" aria-label="Current time">
+        <span class="clock-icon" aria-hidden="true">◷</span>
+        <span id="clock" class="clock"></span>
+      </div>
+    </section>
+
+    <section class="voice-panel" aria-label="Voice assistant">
+      <button id="listen-button" class="listen-button" type="button">
+        <span class="mic-icon" aria-hidden="true">🎙</span>
+        <span id="listen-label">Tap to speak</span>
+      </button>
+      <p id="voice-status" class="voice-status" role="status" aria-live="polite">
+        Try saying “set a reminder to take my medicine at 8 PM”
+      </p>
+      <p class="voice-hint">Tap the microphone when you’re ready. Your browser may ask for permission.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="quick-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">HERE FOR YOU</p>
+          <h2 id="quick-title">What would you like to do?</h2>
+        </div>
+      </div>
+      <div class="action-grid">
+        <button class="action-card reminders-card" data-action="reminders" type="button">
+          <span class="action-icon" aria-hidden="true">🔔</span>
+          <span class="action-title">My reminders</span>
+          <span class="action-description">Medicine, appointments, and more</span>
+        </button>
+        <button class="action-card call-card" data-action="call" type="button">
+          <span class="action-icon" aria-hidden="true">📞</span>
+          <span class="action-title">Call someone</span>
+          <span class="action-description">Call your emergency contact</span>
+        </button>
+        <button class="action-card sos-card" data-action="sos" type="button">
+          <span class="action-icon" aria-hidden="true">🆘</span>
+          <span class="action-title">I need help</span>
+          <span class="action-description">Call or message your contact</span>
+        </button>
+        <button class="action-card time-card" data-action="time" type="button">
+          <span class="action-icon" aria-hidden="true">🕰️</span>
+          <span class="action-title">Tell me the time</span>
+          <span class="action-description">I’ll say it out loud</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="reminder-section" class="section-block reminder-section" aria-labelledby="reminder-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEVER MISS A MOMENT</p>
+          <h2 id="reminder-title">Your reminders</h2>
+          <p class="section-copy">Keep this page open to hear spoken reminder alerts.</p>
+        </div>
+        <span id="reminder-count" class="count-pill">0 reminders</span>
+      </div>
+      <form id="reminder-form" class="reminder-form">
+        <label>
+          <span>What should I remind you?</span>
+          <input id="reminder-title-input" name="title" type="text" maxlength="120" placeholder="For example: Take my medicine" required>
+        </label>
+        <label>
+          <span>When?</span>
+          <input id="reminder-time-input" name="remind_at" type="datetime-local" required>
+        </label>
+        <button class="primary-button" type="submit">＋ Add reminder</button>
+      </form>
+      <p id="reminder-feedback" class="feedback" role="status" aria-live="polite"></p>
+      <ul id="reminder-list" class="reminder-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="section-block settings-section" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A LITTLE EXTRA PEACE OF MIND</p>
+          <h2 id="contact-title">Your trusted contact</h2>
+          <p class="section-copy">Save someone you trust. Your contact details stay in this browser.</p>
+        </div>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <label>
+          <span>Contact name</span>
+          <input id="contact-name" type="text" maxlength="80" autocomplete="name" placeholder="For example: Alex">
+        </label>
+        <label>
+          <span>Phone number</span>
+          <input id="contact-phone" type="tel" maxlength="30" autocomplete="tel" placeholder="For example: +1 555 123 4567">
+        </label>
+        <button class="secondary-button" type="submit">Save contact</button>
+      </form>
+      <p class="privacy-note">Emergency actions open your phone’s calling or messaging app; they do not contact anyone automatically.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with care. If you are in immediate danger, contact your local emergency services.</p>
+  </footer>
+</body>
+</html>
